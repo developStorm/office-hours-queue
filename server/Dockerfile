@@ -1,4 +1,4 @@
-FROM golang:1.27 AS builder
+FROM golang:1.27.4-bookworm AS builder
 
 LABEL maintainer="Carson Hoffman <hoffcar@umich.edu>"
 
@@ -12,7 +12,7 @@ COPY . .
 
 RUN CGO_ENABLED=0 GOOS=linux go build -o ./main .
 
-FROM alpine:3
+FROM alpine:3.24.4
 
 RUN apk --no-cache add ca-certificates tzdata
 

@@ -9,6 +9,17 @@
 }
 
 {$QUEUE_DOMAIN} {
+	tls {
+		key_type p384
+		curves x25519mlkem768 secp384r1 secp521r1
+		issuer acme {
+			dir https://acme-v02.api.letsencrypt.org/directory
+			preferred_chains {
+				root_common_name "ISRG Root X2"
+			}
+		}
+	}
+
 	encode gzip
 
 	@cors {

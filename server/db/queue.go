@@ -3,6 +3,7 @@ package db
 import (
 	"context"
 	"database/sql"
+	"errors"
 	"fmt"
 	"time"
 
@@ -292,7 +293,7 @@ func (s *Server) CanAddEntry(ctx context.Context, queue ksuid.KSUID, email strin
 		default:
 			e += fmt.Sprintf("%d minutes", int(wait.Minutes()))
 		}
-		return false, fmt.Errorf(e)
+		return false, errors.New(e)
 	}
 
 	return true, nil

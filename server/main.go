@@ -8,6 +8,7 @@ import (
 	"github.com/CarsonHoffman/office-hours-queue/server/api"
 	"github.com/CarsonHoffman/office-hours-queue/server/config"
 	"github.com/CarsonHoffman/office-hours-queue/server/db"
+	"github.com/CarsonHoffman/office-hours-queue/server/outbound"
 	"github.com/coreos/go-oidc/v3/oidc"
 	"github.com/go-chi/chi/v5"
 	"go.uber.org/zap"
@@ -24,7 +25,8 @@ func main() {
 	}
 
 	// Initialize OIDC provider
-	provider, err := oidc.NewProvider(context.Background(), config.AppConfig.OIDCIssuerURL)
+	client := outbound.NewClient()
+	provider, err := oidc.NewProvider(oidc.ClientContext(context.Background(), client), config.AppConfig.OIDCIssuerURL)
 	if err != nil {
 		l.Fatalw("failed to create OIDC provider", "err", err)
 	}
@@ -52,6 +54,11 @@ func main() {
 	s := api.New(db, l, db.DB.DB, provider, oauthConfig)
 
 	r := chi.NewRouter()
+	r.Use(func(next http.Handler) http.Handler {
+		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			next.ServeHTTP(w, r.WithContext(oidc.ClientContext(r.Context(), client)))
+		})
+	})
 	r.Mount("/", s)
 
 	go func() {
