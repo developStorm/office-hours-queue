@@ -9,7 +9,10 @@
 }
 
 lvh.me {
-	tls internal
+	tls internal {
+		key_type p384
+		curves x25519mlkem768 secp384r1 secp521r1
+	}
 
 	encode gzip
 

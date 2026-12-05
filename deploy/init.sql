@@ -307,17 +307,17 @@ CREATE INDEX queue_entries_queue_idx ON public.queue_entries USING btree (queue)
 
 
 --
--- Name: queue_entries_queue_removed_idx; Type: INDEX; Schema: public; Owner: queue
+-- Name: queue_entries_queue_active_idx; Type: INDEX; Schema: public; Owner: queue
 --
 
-CREATE INDEX queue_entries_queue_removed_idx ON public.queue_entries USING btree (queue, removed);
+CREATE INDEX queue_entries_queue_active_idx ON public.queue_entries USING btree (queue, active);
 
 
 --
--- Name: queue_entries_queue_removed_removed_at_idx; Type: INDEX; Schema: public; Owner: queue
+-- Name: queue_entries_queue_active_removed_at_idx; Type: INDEX; Schema: public; Owner: queue
 --
 
-CREATE INDEX queue_entries_queue_removed_removed_at_idx ON public.queue_entries USING btree (queue, removed, removed_at);
+CREATE INDEX queue_entries_queue_active_removed_at_idx ON public.queue_entries USING btree (queue, active, removed_at);
 
 
 --
